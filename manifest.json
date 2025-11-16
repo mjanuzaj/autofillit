@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Autofillit",
+  "version": "1.0.0",
+  "description": "Intelligent form autofill with realistic test data generation for QA engineers and developers",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["utils/fieldDetector.js", "utils/dataGenerator.js", "utils/profileManager.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Autofillit - Smart Form Filler"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "autofill-form": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+F",
+        "mac": "Command+Shift+F"
+      },
+      "description": "Autofill the current form"
+    },
+    "autofill-field": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+D",
+        "mac": "Command+Shift+D"
+      },
+      "description": "Autofill the focused field"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["utils/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

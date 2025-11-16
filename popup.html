@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autofillit</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="logo-section">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14,2 14,8 20,8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10,9 9,9 8,9"/>
+          </svg>
+        </div>
+        <h1 class="logo-text">Autofillit</h1>
+      </div>
+      <button class="settings-btn" id="settingsBtn" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="m12 1 1.68 2.32L16 2.64l.68 2.32L19 6.64l.32 2.36L21 12l-1.68 2.32L18 15.36l-.68 2.32L15 19.36l-.32 2.36L12 23l-1.68-2.32L8 19.36l-.68-2.32L5 15.36l-.32-2.36L3 12l1.68-2.32L6 8.64l.68-2.32L9 4.64l.32-2.36L12 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Status Section -->
+    <div class="status-section" id="statusSection">
+      <div class="status-indicator" id="statusIndicator">
+        <div class="status-dot"></div>
+        <span class="status-text" id="statusText">Ready</span>
+      </div>
+      <div class="page-info" id="pageInfo">
+        <span class="field-count" id="fieldCount">0 fields detected</span>
+      </div>
+    </div>
+
+    <!-- Mode Selection -->
+    <div class="mode-section">
+      <label class="section-label">Autofill Mode</label>
+      <div class="mode-selector">
+        <select id="modeSelect" class="mode-select">
+          <option value="random">Random Test Data</option>
+          <option value="profile">Use Profile</option>
+        </select>
+        <select id="profileSelect" class="profile-select hidden">
+          <option value="">Select Profile...</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Main Actions -->
+    <div class="actions-section">
+      <button class="primary-btn" id="autofillFormBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14,2 14,8 20,8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        <span>Autofill Current Page</span>
+      </button>
+
+      <div class="secondary-actions">
+        <button class="secondary-btn" id="autofillFieldBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+          <span>Fill Focused Field</span>
+        </button>
+        
+        <button class="secondary-btn" id="clearFieldsBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3,6 5,6 21,6"/>
+            <path d="m19,6v14a2,2 0,0 1,-2,2H7a2,2 0,0 1,-2,-2V6m3,0V4a2,2 0,0 1,2,-2h4a2,2 0,0 1,2,2v2"/>
+          </svg>
+          <span>Clear All Fields</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Settings -->
+    <div class="quick-settings">
+      <div class="setting-item">
+        <label class="setting-label">
+          <input type="checkbox" id="showNotifications" class="setting-checkbox">
+          <span class="checkmark"></span>
+          <span class="setting-text">Show notifications</span>
+        </label>
+      </div>
+      
+      <div class="setting-item">
+        <label class="setting-label">
+          <input type="checkbox" id="onPageUI" class="setting-checkbox">
+          <span class="checkmark"></span>
+          <span class="setting-text">Show on-page buttons</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <div class="shortcuts-info">
+        <span class="shortcut-text">
+          <kbd>Ctrl+Shift+F</kbd> Fill form • <kbd>Ctrl+Shift+D</kbd> Fill field
+        </span>
+      </div>
+      <div class="footer-links">
+        <button class="link-btn" id="optionsBtn">Options</button>
+        <button class="link-btn" id="helpBtn">Help</button>
+      </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+      <div class="loading-spinner"></div>
+      <span class="loading-text">Processing...</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
